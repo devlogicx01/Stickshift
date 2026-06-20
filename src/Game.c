@@ -1,6 +1,13 @@
 #include <stdio.h>
 #include <stdlib.h>
+
+#ifdef _WIN32
 #include <windows.h>
+#define sleep_ms(ms) Sleep(ms)
+#else
+#include <unistd.h>
+#define sleep_ms(ms) usleep((ms) * 1000)
+#endif
 
 int Sticks = 21, Choice, C_Choice, Flag = 1;
 char Cflag = 'q';
@@ -18,16 +25,34 @@ void Computer_Choice()
 
 void Again()
 {
-    scanf(" %c", &Cflag);
-    if (Cflag == 'y')
-        Flag = 1;
-    else if (Cflag == 'n')
-        Flag = 0;
-    else
+    int attempts = 0;
+    const int max_attempts = 10;
+
+    while (attempts < max_attempts)
     {
-        printf("\nWrong Input of choice\n");
-        printf("heheWant to play again (y/n): ");
-        Again();
+        scanf(" %c", &Cflag);
+        if (Cflag == 'y')
+        {
+            Flag = 1;
+            return;
+        }
+        else if (Cflag == 'n')
+        {
+            Flag = 0;
+            return;
+        }
+        else
+        {
+            attempts++;
+            printf("\nWrong Input of choice\n");
+            if (attempts >= max_attempts)
+            {
+                printf("Too many invalid attempts. Exiting.\n");
+                Flag = 0;
+                return;
+            }
+            printf("Want to play again (y/n): ");
+        }
     }
 }
 
@@ -35,7 +60,7 @@ void End()
 {
     printf("\nThanks for playing Stickshift\n");
     printf("Game Ended");
-    Sleep(2000);
+    sleep_ms(2000);
     exit(0);
 }
 
@@ -85,7 +110,7 @@ int main()
         {
             printf("\nInvalid Input\n");
             printf("Game Ended");
-            Sleep(2000);
+            sleep_ms(2000);
             exit(0);
         }
     }
