@@ -5,9 +5,16 @@
 int Sticks = 21, Choice, C_Choice, Flag = 1;
 char Cflag = 'q';
 
+void display_sticks();
 void Computer_Choice();
 void Again();
 void End();
+void prompt_replay();
+
+void display_sticks()
+{
+    printf("\nSticks left: %d\n", Sticks);
+}
 
 void Computer_Choice()
 {
@@ -26,7 +33,7 @@ void Again()
     else
     {
         printf("\nWrong Input of choice\n");
-        printf("heheWant to play again (y/n): ");
+        printf("Want to play again (y/n): ");
         Again();
     }
 }
@@ -37,6 +44,15 @@ void End()
     printf("Game Ended");
     Sleep(2000);
     exit(0);
+}
+
+void prompt_replay()
+{
+    printf("\nWant to play again (y/n): ");
+    Again();
+    Sticks = 21;
+    if (Flag == 0)
+        End();
 }
 
 int main()
@@ -54,17 +70,13 @@ int main()
 
         if (Sticks == 1)
         {
-            printf("\nSticks left: %d\n", Sticks);
+            display_sticks();
             printf("\nYou lost\n");
             printf("GAME OVER\n");
-            printf("\nWant to play another game (y/n): ");
-            Sticks = 21;
-            Again();
-            if (Flag == 0)
-                End();
+            prompt_replay();
         }
 
-        printf("\nSticks left: %d\n", Sticks);
+        display_sticks();
         printf("Enter your choice: ");
 
         if (scanf("%d", &Choice) == 1)
@@ -73,20 +85,13 @@ int main()
                 Computer_Choice();
             else
             {
-                printf("\naWrong Input of choice\n");
-                printf("Want to play again (y/n): ");
-                Again();
-                Sticks=21;
-                if (Flag == 0)
-                    End();
+                printf("\nWrong Input of choice\n");
+                prompt_replay();
             }
         }
         else
         {
-            printf("\nInvalid Input\n");
-            printf("Game Ended");
-            Sleep(2000);
-            exit(0);
+            End();
         }
     }
     return 0;
